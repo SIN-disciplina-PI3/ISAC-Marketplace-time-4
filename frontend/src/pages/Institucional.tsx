@@ -23,13 +23,10 @@ export const Institucional: React.FC = () => {
   const { chave } = useParams<{ chave: string }>();
   const [conteudo, setConteudo] = useState<Conteudo | null>(null);
 
-  // Se a chave for 'sobre', exibe o componente completo Sobre
-  if (chave === 'sobre') {
-    return <Sobre />;
-  }
-
   useEffect(() => {
-    if (!chave) return;
+    // Limpa o conteúdo anterior ao trocar de página (ex: agricultura -> como-anunciar)
+    setConteudo(null);
+    if (!chave || chave === 'sobre') return;
     const fallback = CONTEUDOS_FALLBACK[chave];
 
     api.obterConteudo(chave)
@@ -59,6 +56,12 @@ export const Institucional: React.FC = () => {
         }
       });
   }, [chave]);
+
+  // Se a chave for 'sobre', exibe o componente completo Sobre
+  // (fica depois do useEffect para respeitar a regra dos Hooks do React)
+  if (chave === 'sobre') {
+    return <Sobre />;
+  }
 
   const fallback = chave ? CONTEUDOS_FALLBACK[chave] : null;
   const dadosExibicao = conteudo || (fallback ? {

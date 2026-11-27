@@ -1,0 +1,20 @@
+# Configuração de deploy do back-end no Render (https://render.com)
+# No Render: New + → Blueprint → escolher este repositório.
+services:
+  - type: web
+    name: isac-marketplace-api
+    runtime: docker
+    plan: free
+    dockerfilePath: ./backend/Dockerfile
+    dockerContext: ./backend
+    healthCheckPath: /api/categorias
+    envVars:
+      # Perfil "dev": banco H2 em memória + dados de demonstração.
+      # Atenção: os dados voltam ao inicial sempre que o servidor reinicia.
+      # Para dados permanentes, trocar para "prod" e preencher as variáveis do Supabase.
+      - key: SPRING_PROFILES_ACTIVE
+        value: dev
+      - key: JWT_SECRET
+        generateValue: true
+      - key: WHATSAPP_WEBHOOK_SECRET
+        generateValue: true

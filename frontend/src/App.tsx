@@ -24,10 +24,15 @@ import AnunciosAdmin from './pages/admin/AnunciosAdmin';
 import CategoriasAdmin from './pages/admin/CategoriasAdmin';
 import EventosAdmin from './pages/admin/EventosAdmin';
 import ConteudosAdmin from './pages/admin/ConteudosAdmin';
+import NaoEncontrada from './pages/NaoEncontrada';
 
-export default function App() {
+/**
+ * Conteúdo do site (menu, rotas e rodapé) sem o roteador.
+ * Fica separado para que os testes possam usar um MemoryRouter
+ * e abrir qualquer rota sem precisar de navegador.
+ */
+export function AppRoutes() {
   return (
-    <BrowserRouter>
       <AuthProvider>
         <div className="min-h-screen flex flex-col bg-gray-50">
           <Navbar />
@@ -120,11 +125,21 @@ export default function App() {
                   </ProtectedRoute>
                 }
               />
+
+              {/* Qualquer endereço que não existe cai aqui (antes ficava uma tela em branco) */}
+              <Route path="*" element={<NaoEncontrada />} />
             </Routes>
           </main>
           <Footer />
         </div>
       </AuthProvider>
+  );
+}
+
+export default function App() {
+  return (
+    <BrowserRouter>
+      <AppRoutes />
     </BrowserRouter>
   );
 }
