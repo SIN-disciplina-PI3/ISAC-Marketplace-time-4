@@ -10,14 +10,14 @@
 
 | O quê | Link |
 |---|---|
-| Site (front-end no Vercel) | https://isac-marketplace-frontend.vercel.app |
+| Site (front-end no Vercel) | https://isac-marketplace-time-4.vercel.app |
 | Repositório | https://github.com/SIN-disciplina-PI3/isac-marketplace-time-4 |
-| API (back-end) | Local: `http://localhost:8080` · Online: _preencher após o deploy no Render_ |
+| API (back-end) | Local: `http://localhost:8080` · Online: https://isac-marketplace-api.onrender.com |
 | Progresso por fase | [`docs/PROGRESSO.md`](docs/PROGRESSO.md) |
 | Decisões técnicas | [`docs/DECISOES.md`](docs/DECISOES.md) |
 | Fluxo do chatbot (Typebot) | [`docs/typebot-fluxo.md`](docs/typebot-fluxo.md) |
 
-> **Sobre o site online:** enquanto a API não estiver hospedada, o site no Vercel mostra **dados de demonstração (fallback)** na vitrine, eventos e páginas institucionais. Login, cadastro e painéis precisam da API rodando.
+> **Sobre o site online:** o site no Vercel usa a API hospedada no Render. No plano gratuito, a API "dorme" após 15 minutos sem uso, e o primeiro acesso depois disso pode levar cerca de 1 minuto.
 
 ---
 
