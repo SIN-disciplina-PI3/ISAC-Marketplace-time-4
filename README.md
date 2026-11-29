@@ -101,6 +101,7 @@ npm run test
 | Arquivo | O que testa |
 |---|---|
 | `CardAnuncio.test.tsx` | Card de anúncio (preço, selo, link) |
+| `AnunciosRelacionados.test.tsx` | Seção "Você também pode gostar" com anúncios relacionados |
 | `Vitrine.test.tsx` | Busca e listagem da vitrine |
 | `Login.test.tsx` | Formulário de login e mensagens de erro |
 | `ProtectedRoute.test.tsx` | Bloqueio de páginas por papel (LOJA/ADMIN) |
