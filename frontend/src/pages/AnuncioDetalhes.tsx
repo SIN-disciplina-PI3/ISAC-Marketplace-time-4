@@ -1,7 +1,8 @@
 import React, { useEffect, useState } from 'react';
 import { useParams, Link } from 'react-router-dom';
-import { MessageCircle, MapPin, Tag, Star, ArrowLeft, Store, Calendar, ShieldCheck } from 'lucide-react';
+import { MessageCircle, MapPin, Tag, Star, ArrowLeft, Store, Calendar, ShieldCheck, Share2, Link2, Check } from 'lucide-react';
 import { LoadingSpinner } from '../components/LoadingSpinner';
+import { AnunciosRelacionados } from '../components/AnunciosRelacionados';
 import { Anuncio } from '../types';
 import { api } from '../services/api';
 
@@ -10,10 +11,15 @@ export const AnuncioDetalhes: React.FC = () => {
   const [anuncio, setAnuncio] = useState<Anuncio | null>(null);
   const [loading, setLoading] = useState(true);
   const [erro, setErro] = useState<string | null>(null);
+  const [linkCopiado, setLinkCopiado] = useState(false);
 
   useEffect(() => {
     async function carregar() {
       if (!id) return;
+      setLoading(true);
+      setErro(null);
+      // Ao abrir outro anúncio pelas sugestões, volta para o topo da página
+      window.scrollTo({ top: 0, behavior: 'smooth' });
       try {
         const dados = await api.obterAnuncio(Number(id));
         setAnuncio(dados);
@@ -50,6 +56,22 @@ export const AnuncioDetalhes: React.FC = () => {
   const msgProduto = encodeURIComponent(`Olá! Vi o anúncio "${anuncio.titulo}" no ISAC Marketplace e tenho interesse em comprar / tirar dúvidas.`);
   const linkWhatsAppDinamico = `https://wa.me/${telComDdi}?text=${msgProduto}`;
   const linkDuvidasISAC = `https://wa.me/5581999990001?text=${encodeURIComponent(`Olá! Gostaria de tirar dúvidas sobre o anúncio "${anuncio.titulo}" no ISAC Marketplace.`)}`;
+
+  // Compartilhar o anúncio com amigos e vizinhos
+  const linkDoAnuncio = typeof window !== 'undefined' ? window.location.href : '';
+  const linkCompartilharWhatsApp = `https://wa.me/?text=${encodeURIComponent(
+    `Olha esse anúncio no ISAC Marketplace: ${anuncio.titulo} (${anuncio.nomeLoja}) ${linkDoAnuncio}`
+  )}`;
+
+  const copiarLink = async () => {
+    try {
+      await navigator.clipboard.writeText(linkDoAnuncio);
+      setLinkCopiado(true);
+      setTimeout(() => setLinkCopiado(false), 2500);
+    } catch {
+      setLinkCopiado(false);
+    }
+  };
 
   const fotoFallback = 'https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=700';
 
@@ -156,6 +178,28 @@ export const AnuncioDetalhes: React.FC = () => {
               Dúvidas no WhatsApp
             </a>
 
+            {/* Compartilhar */}
+            <div className="grid grid-cols-2 gap-2">
+              <a
+                href={linkCompartilharWhatsApp}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center justify-center gap-1.5 text-xs font-semibold text-emerald-700 border border-emerald-200 hover:bg-emerald-50 py-2.5 px-3 rounded-xl transition"
+              >
+                <Share2 className="w-4 h-4" />
+                Compartilhar
+              </a>
+              <button
+                type="button"
+                onClick={copiarLink}
+                aria-live="polite"
+                className="inline-flex items-center justify-center gap-1.5 text-xs font-semibold text-slate-600 border border-slate-200 hover:bg-slate-50 py-2.5 px-3 rounded-xl transition"
+              >
+                {linkCopiado ? <Check className="w-4 h-4 text-emerald-600" /> : <Link2 className="w-4 h-4" />}
+                {linkCopiado ? 'Link copiado!' : 'Copiar link'}
+              </button>
+            </div>
+
             <p className="text-center text-xs text-slate-400 flex items-center justify-center gap-1 pt-1">
               <ShieldCheck className="w-4 h-4 text-emerald-600" />
               Apoie o produtor local de Enseada dos Corais
@@ -163,6 +207,9 @@ export const AnuncioDetalhes: React.FC = () => {
           </div>
         </div>
       </div>
+
+      {/* Sugestões de outros anúncios */}
+      <AnunciosRelacionados anuncioAtual={anuncio} />
     </div>
   );
 };
