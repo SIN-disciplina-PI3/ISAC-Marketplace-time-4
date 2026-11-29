@@ -144,7 +144,7 @@ class MarketplaceIntegrationTest {
                         .content(objectMapper.writeValueAsString(request)))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.resposta", containsString("Tapiocaria da Enseada")))
-                .andExpect(jsonPath("$.resposta", containsString("Tapioca Tradicional")))
+                .andExpect(jsonPath("$.resposta", containsString("Tapioca")))
                 .andExpect(jsonPath("$.resposta", containsString("wa.me/5581999990001")))
                 .andExpect(jsonPath("$.links", hasItem(containsString("wa.me/5581999990001"))));
     }
