@@ -128,7 +128,7 @@ dist/assets/index.css  34 kB (gzip: 6 kB)
 ```powershell
 cd frontend
 npm run dev
-# Acesse http://localhost:5173
+# Acesse http://localhost:3000
 # (o proxy /api encaminha para http://localhost:8080)
 ```
 
