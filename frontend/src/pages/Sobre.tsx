@@ -84,7 +84,7 @@ export const Sobre: React.FC = () => {
               <Compass className="w-3.5 h-3.5" /> Instituto Socioambiental
             </span>
             <h1 className="text-3xl sm:text-5xl font-extrabold tracking-tight text-white leading-tight">
-              Instituto de Sustentabilidade e Ação Comunitária (ISAC)
+              Instituto Ambiental e Social do Cabo (ISAC)
             </h1>
             <p className="text-lg sm:text-xl text-slate-200 leading-relaxed font-light">
               Transformando a Enseada dos Corais, Gaibu e todo o litoral sul do Cabo de Santo Agostinho através da preservação ambiental, economia popular solidária e fortalecimento comunitário.
@@ -130,7 +130,7 @@ export const Sobre: React.FC = () => {
           ) : (
             <div className="space-y-4 text-slate-700 leading-relaxed text-base sm:text-lg">
               <p>
-                O <strong>ISAC (Instituto de Sustentabilidade e Ação Comunitária)</strong> nasceu da união de lideranças comunitárias, ambientalistas, artesãos e agricultores familiares do <strong>Cabo de Santo Agostinho (PE)</strong>, com o intuito de salvaguardar as belezas naturais da região da <strong>Enseada dos Corais</strong> e gerar oportunidades dignas para as famílias locais.
+                O <strong>ISAC (Instituto Ambiental e Social do Cabo)</strong> nasceu da união de lideranças comunitárias, ambientalistas, artesãos e agricultores familiares do <strong>Cabo de Santo Agostinho (PE)</strong>, com o intuito de salvaguardar as belezas naturais da região da <strong>Enseada dos Corais</strong> e gerar oportunidades dignas para as famílias locais.
               </p>
               <p>
                 Acreditamos que a conservação ecológica caminha lado a lado com a economia solidária. Por meio de feiras colaborativas, do marketplace comunitário e de programas de capacitação, aproximamos produtores conscientes dos moradores e visitantes, fortalecendo a rede produtiva regional.

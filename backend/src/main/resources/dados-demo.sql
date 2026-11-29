@@ -79,7 +79,7 @@ INSERT INTO eventos (id, titulo, descricao, local, data_inicio, data_fim, public
 
 -- Conteúdos
 INSERT INTO conteudos (id, chave, titulo, corpo_markdown, atualizado_em) VALUES
-(1, 'sobre', 'Sobre o ISAC', 'O **ISAC (Instituto de Sustentabilidade e Ação Comunitária)** é uma organização socioambiental com sede no **Cabo de Santo Agostinho (PE)**, dedicada ao desenvolvimento sustentável da comunidade de **Enseada dos Corais**, Gaibu e litoral sul pernambucano.
+(1, 'sobre', 'Sobre o ISAC', 'O **ISAC (Instituto Ambiental e Social do Cabo)** é uma organização socioambiental com sede no **Cabo de Santo Agostinho (PE)**, dedicada ao desenvolvimento sustentável da comunidade de **Enseada dos Corais**, Gaibu e litoral sul pernambucano.
 
 Nossa missão é impulsionar a economia popular solidária, valorizar as riquezas culturais e naturais locais, e promover a cidadania ativa e a justiça socioambiental.
 

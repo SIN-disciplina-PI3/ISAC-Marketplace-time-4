@@ -600,7 +600,7 @@ public class ChatbotService {
     private MensagemChatbotResponse mensagemSobreISAC() {
         return new MensagemChatbotResponse(
                 "🌿 *Sobre o Instituto ISAC*\n\n" +
-                "O *Instituto de Sustentabilidade e Ação Comunitária (ISAC)* é uma organização socioambiental com sede no *Cabo de Santo Agostinho (PE)*, dedicada ao desenvolvimento sustentável da comunidade de *Enseada dos Corais*, Gaibu e região.\n\n" +
+                "O *Instituto Ambiental e Social do Cabo (ISAC)* é uma organização socioambiental com sede no *Cabo de Santo Agostinho (PE)*, dedicada ao desenvolvimento sustentável da comunidade de *Enseada dos Corais*, Gaibu e região.\n\n" +
                 "🌱 *Nossos 4 Pilares de Atuação:*\n" +
                 "1. *Educação Ambiental:* Oficinas ecológicas e formação comunitária.\n" +
                 "2. *Reflorestamento da Mata Atlântica:* Preservação de restingas e nascentes.\n" +

@@ -13,7 +13,7 @@ export const Footer: React.FC = () => {
               ISAC<span className="text-emerald-500">.</span>
             </h3>
             <p className="text-sm text-slate-400 leading-relaxed">
-              Instituto Socioambiental do Cabo de Santo Agostinho (PE). Fortalecendo a economia solidária, agricultura familiar e a preservação ecológica da Enseada dos Corais e região.
+              Instituto Ambiental e Social do Cabo (ISAC), de Cabo de Santo Agostinho (PE). Fortalecendo a economia solidária, agricultura familiar e a preservação ecológica da Enseada dos Corais e região.
             </p>
             <div className="flex items-center gap-2 text-xs text-slate-400 pt-1">
               <MapPin className="w-4 h-4 text-emerald-400 flex-shrink-0" />
@@ -61,7 +61,7 @@ export const Footer: React.FC = () => {
         </div>
 
         <div className="border-t border-slate-800 mt-10 pt-6 flex flex-col sm:flex-row items-center justify-between text-xs text-slate-500 gap-4">
-          <p>© {new Date().getFullYear()} ISAC - Instituto Socioambiental do Cabo. Todos os direitos reservados.</p>
+          <p>© {new Date().getFullYear()} ISAC - Instituto Ambiental e Social do Cabo. Todos os direitos reservados.</p>
           <p className="flex items-center gap-1">
             Desenvolvido com <Heart className="w-3.5 h-3.5 text-rose-500 fill-rose-500" /> para a comunidade de Enseada dos Corais
           </p>
