@@ -217,3 +217,7 @@ O repositório já tem tudo pronto: `backend/Dockerfile` (como montar a aplicaç
 | Testes unitários (mocks e stubs) | Isabella Martins |
 | Hospedagem do back-end (Render) e deploy do front-end (Vercel) | Isabella Martins |
 | Revisão das rotas e documentação | Raisa Alves e Isabella Martins |
+| Integração do WhatsApp com a Evolution API (conexão do número e webhook) — em andamento | Ákila Ariel |
+| _a definir_ | Julia Rodrigues |
+| _a definir_ | Lucca Matheus |
+| _a definir_ | Nathan Lima |
