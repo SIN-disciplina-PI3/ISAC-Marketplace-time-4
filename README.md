@@ -212,7 +212,8 @@ O repositório já tem tudo pronto: `backend/Dockerfile` (como montar a aplicaç
 
 | Tarefa | Responsáveis |
 |---|---|
-| Testes unitários (mocks e stubs) | _a definir_ |
-| Chatbot no WhatsApp | _a definir_ |
-| Hospedagem do back-end | _a definir_ |
-| Revisão das rotas e documentação | Raisa Alves e Isabela Martins |
+| Núcleo do projeto, refatoração do front-end (Vitrine, Eventos, Sobre, fallbacks visuais) e correções SQL/UTF-8 (`dados-demo.sql`, `DataLoader`) | João Pedro Couto |
+| Chatbot no WhatsApp (menu conversacional, links dinâmicos `wa.me` no front-end e `ChatbotService`) + ajuste no `MarketplaceIntegrationTest` | João Pedro Couto |
+| Testes unitários (mocks e stubs) | Isabella Martins |
+| Hospedagem do back-end (Render) e deploy do front-end (Vercel) | Isabella Martins |
+| Revisão das rotas e documentação | Raisa Alves e Isabella Martins |
