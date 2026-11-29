@@ -600,18 +600,17 @@ public class ChatbotService {
     private MensagemChatbotResponse mensagemSobreISAC() {
         return new MensagemChatbotResponse(
                 "🌿 *Sobre o Instituto ISAC*\n\n" +
-                "O *Instituto Ambiental e Social do Cabo (ISAC)* é uma organização socioambiental com sede no *Cabo de Santo Agostinho (PE)*, dedicada ao desenvolvimento sustentável da comunidade de *Enseada dos Corais*, Gaibu e região.\n\n" +
+                "O *Instituto Social e Ambiental do Cabo (ISAC)* é uma organização sem fins lucrativos que atua na defesa do meio ambiente e na promoção de direitos sociais no *Cabo de Santo Agostinho (PE)*.\n\n" +
                 "🌱 *Nossos 4 Pilares de Atuação:*\n" +
-                "1. *Educação Ambiental:* Oficinas ecológicas e formação comunitária.\n" +
-                "2. *Reflorestamento da Mata Atlântica:* Preservação de restingas e nascentes.\n" +
-                "3. *Inclusão Social:* Fortalecimento da agricultura familiar e pesca artesanal.\n" +
-                "4. *Políticas Públicas:* Defesa dos direitos comunitários e sustentabilidade.\n\n" +
-                "📍 *Endereço Oficial:*\n" +
+                "1. *Educação Ambiental:* inspirar novas gerações a cuidar da natureza.\n" +
+                "2. *Reflorestamento:* reconstruir a Mata Atlântica com a comunidade.\n" +
+                "3. *Inclusão Social:* oportunidades, dignidade e participação nas causas ambientais.\n" +
+                "4. *Políticas Públicas:* proteger a terra, a água e as pessoas do Cabo.\n\n" +
+                "📍 *Endereço:*\n" +
                 "Rua VT 2 (Av. das Sereias), 135 - Setor IV, Enseada dos Corais, Cabo de Santo Agostinho/PE.\n\n" +
-                "🌐 *Site Oficial:* https://www.isac-instituto.org.br/\n" +
-                "📲 *WhatsApp Oficial:* https://wa.me/5581999990001\n\n" +
+                "🌐 *Site Oficial:* https://www.isac-instituto.org.br/\n\n" +
                 "Envie *menu* para voltar ao início.",
-                List.of("https://www.isac-instituto.org.br/", "https://wa.me/5581999990001")
+                List.of("https://www.isac-instituto.org.br/")
         );
     }
 

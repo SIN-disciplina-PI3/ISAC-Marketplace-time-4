@@ -125,7 +125,7 @@ export const Institucional: React.FC = () => {
             <p className="text-base sm:text-lg text-slate-200 max-w-2xl font-light">
               {ehAgricultura
                 ? 'Fortalecendo as comunidades rurais e litorâneas através de técnicas sustentáveis, agroecologia e respeito aos ciclos naturais.'
-                : 'Conheça as ações, projetos e diretrizes do Instituto Ambiental e Social do Cabo.'}
+                : 'Conheça as ações, projetos e diretrizes do Instituto Social e Ambiental do Cabo.'}
             </p>
           </div>
         </div>

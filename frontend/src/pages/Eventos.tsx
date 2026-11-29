@@ -5,35 +5,34 @@ import { TextoFormatado } from '../components/TextoFormatado';
 import { Evento } from '../types';
 import { api } from '../services/api';
 
+// Ações reais divulgadas no site oficial do ISAC (isac-instituto.org.br).
+// Usadas quando a API está fora do ar.
 const EVENTOS_FALLBACK: Evento[] = [
   {
     id: 1,
-    titulo: 'Feira Agroecológica e Cultural de Enseada dos Corais',
-    descricao:
-      'Encontro mensal reunindo produtores familiares, artesãos locais e atrações culturais do Cabo de Santo Agostinho.\n\nVenha conhecer frutas, hortaliças orgânicas, tapiocas e artesanato de conchas e palha.',
-    local: 'Praça Central de Enseada dos Corais',
-    dataHora: new Date(Date.now() + 5 * 24 * 60 * 60 * 1000).toISOString(),
-    fotoUrl: 'https://images.unsplash.com/photo-1488459716781-31db52582fe9?auto=format&fit=crop&w=800&q=80',
-    publicado: true,
-  },
-  {
-    id: 2,
-    titulo: 'Mutirão Comunitário de Limpeza e Preservação das Praias',
-    descricao:
-      'Ação coletiva do ISAC com voluntários e comunidade para conscientização ambiental e preservação do litoral.\n\nFoco no recolhimento de microplásticos e sensibilização dos banhistas.',
-    local: 'Orla da Enseada dos Corais e Gaibu',
-    dataHora: new Date(Date.now() + 12 * 24 * 60 * 60 * 1000).toISOString(),
+    titulo: '1ª Ação Ambiental – Setor IV de Enseada dos Corais',
+    descricao: 'Plantio de 100 sementes de árvores nativas da Mata Atlântica com a participação da comunidade.',
+    local: 'Setor IV, Enseada dos Corais',
+    dataHora: '2025-11-30T09:00:00',
     fotoUrl: 'https://images.unsplash.com/photo-1542601906990-b4d3fb778b09?auto=format&fit=crop&w=800&q=80',
     publicado: true,
   },
   {
+    id: 2,
+    titulo: 'Participação do Setor IV no Comitê Comunitário da RNEST',
+    descricao: 'Participação da comunidade do Setor IV de Enseada dos Corais no Comitê Comunitário da RNEST, divulgada pelo ISAC.',
+    local: 'Cabo de Santo Agostinho',
+    dataHora: '2026-06-30T09:00:00',
+    fotoUrl: 'https://images.unsplash.com/photo-1511556532299-8f662fc26c06?auto=format&fit=crop&w=800&q=80',
+    publicado: true,
+  },
+  {
     id: 3,
-    titulo: 'Oficina de Agroecologia e Compostagem Doméstica',
-    descricao:
-      'Aprenda práticas simples de manejo sustentável do solo, adubação orgânica e reciclagem de resíduos alimentares no seu quintal.',
-    local: 'Sede Comunitária do ISAC - Enseada dos Corais',
-    dataHora: new Date(Date.now() - 7 * 24 * 60 * 60 * 1000).toISOString(),
-    fotoUrl: 'https://images.unsplash.com/photo-1509099836639-18ba1795216d?auto=format&fit=crop&w=800&q=80',
+    titulo: 'Vet nos Bairros em Enseada dos Corais',
+    descricao: 'Ação em parceria com outras entidades que somou mais de 100 atendimentos na comunidade.',
+    local: 'Enseada dos Corais',
+    dataHora: '2026-07-14T08:00:00',
+    fotoUrl: 'https://images.unsplash.com/photo-1488459716781-31db52582fe9?auto=format&fit=crop&w=800&q=80',
     publicado: true,
   },
 ];
@@ -88,7 +87,7 @@ export const Eventos: React.FC = () => {
             Eventos, Feiras e Ações do ISAC
           </h1>
           <p className="text-base sm:text-lg text-emerald-100/90 max-w-2xl leading-relaxed font-light">
-            Participe das nossas feiras agroecológicas, oficinas sustentáveis e mutirões de preservação no litoral do Cabo de Santo Agostinho.
+            Acompanhe as ações ambientais e sociais do ISAC na comunidade do Cabo de Santo Agostinho.
           </p>
         </div>
       </section>

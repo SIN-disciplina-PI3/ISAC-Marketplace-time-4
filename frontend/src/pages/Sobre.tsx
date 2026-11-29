@@ -11,8 +11,8 @@ import {
   Heart,
   ShieldCheck,
   Compass,
-  Phone,
-  Mail
+  Globe,
+  FileText
 } from 'lucide-react';
 import { api } from '../services/api';
 import { Conteudo } from '../types';
@@ -31,28 +31,28 @@ export const Sobre: React.FC = () => {
     {
       titulo: 'Educação Ambiental',
       descricao:
-        'Oficinas comunitárias, formação ecológica de jovens e adultos, sensibilização sobre descarte correto de resíduos e respeito aos ecossistemas costeiros.',
+        'Inspirar novas gerações a cuidar da natureza, despertando a consciência ambiental na comunidade do Cabo de Santo Agostinho.',
       icone: <GraduationCap className="w-8 h-8 text-emerald-600" />,
       bgCor: 'bg-emerald-50 text-emerald-900 border-emerald-100',
     },
     {
-      titulo: 'Reflorestamento da Mata Atlântica',
+      titulo: 'Projetos de Reflorestamento',
       descricao:
-        'Recuperação de nascentes, preservação de restingas e matas ciliares no Cabo de Santo Agostinho através de mutirões de plantio de espécies nativas.',
+        'Reconstruir a Mata Atlântica com a participação da comunidade, plantando árvores nativas, como na 1ª Ação Ambiental do Setor IV de Enseada dos Corais.',
       icone: <Trees className="w-8 h-8 text-green-600" />,
       bgCor: 'bg-green-50 text-green-900 border-green-100',
     },
     {
       titulo: 'Inclusão Social',
       descricao:
-        'Geração de renda sustentável, apoio a artesãos locais, valorização da pesca artesanal e agricultura familiar solidária em Enseada dos Corais e Gaibu.',
+        'Promover oportunidades, dignidade e participação das pessoas nas causas ambientais, com ações nos bairros como o Vet nos Bairros em Enseada dos Corais.',
       icone: <Users className="w-8 h-8 text-sky-600" />,
       bgCor: 'bg-sky-50 text-sky-900 border-sky-100',
     },
     {
       titulo: 'Defesa de Políticas Públicas',
       descricao:
-        'Atuação participativa nos conselhos de meio ambiente, planejamento urbano sustentável e garantia dos direitos das comunidades litorâneas.',
+        'Fortalecer políticas que protejam a terra, a água e as pessoas do Cabo, com participação em espaços como o Comitê Comunitário da RNEST.',
       icone: <Landmark className="w-8 h-8 text-amber-600" />,
       bgCor: 'bg-amber-50 text-amber-900 border-amber-100',
     },
@@ -84,10 +84,10 @@ export const Sobre: React.FC = () => {
               <Compass className="w-3.5 h-3.5" /> Instituto Socioambiental
             </span>
             <h1 className="text-3xl sm:text-5xl font-extrabold tracking-tight text-white leading-tight">
-              Instituto Ambiental e Social do Cabo (ISAC)
+              Instituto Social e Ambiental do Cabo (ISAC)
             </h1>
             <p className="text-lg sm:text-xl text-slate-200 leading-relaxed font-light">
-              Transformando a Enseada dos Corais, Gaibu e todo o litoral sul do Cabo de Santo Agostinho através da preservação ambiental, economia popular solidária e fortalecimento comunitário.
+              Organização sem fins lucrativos que atua na defesa do meio ambiente e na promoção de direitos sociais no Cabo de Santo Agostinho (PE).
             </p>
 
             <div className="pt-4 flex flex-wrap gap-4 items-center">
@@ -130,11 +130,10 @@ export const Sobre: React.FC = () => {
           ) : (
             <div className="space-y-4 text-slate-700 leading-relaxed text-base sm:text-lg">
               <p>
-                O <strong>ISAC (Instituto Ambiental e Social do Cabo)</strong> nasceu da união de lideranças comunitárias, ambientalistas, artesãos e agricultores familiares do <strong>Cabo de Santo Agostinho (PE)</strong>, com o intuito de salvaguardar as belezas naturais da região da <strong>Enseada dos Corais</strong> e gerar oportunidades dignas para as famílias locais.
+                O <strong>ISAC (Instituto Social e Ambiental do Cabo)</strong> é uma organização sem fins lucrativos que atua na <strong>defesa do meio ambiente</strong> e na <strong>promoção de direitos sociais</strong>, com foco em sustentabilidade, educação ambiental e cidadania ativa no <strong>Cabo de Santo Agostinho (PE)</strong>. A sede fica no Setor IV de <strong>Enseada dos Corais</strong>.
               </p>
               <p>
-                Acreditamos que a conservação ecológica caminha lado a lado com a economia solidária. Por meio de feiras colaborativas, do marketplace comunitário e de programas de capacitação, aproximamos produtores conscientes dos moradores e visitantes, fortalecendo a rede produtiva regional.
-              </p>
+                O <strong>ISAC Marketplace</strong> nasce para somar a esse trabalho: uma vitrine comunitária, no site e no WhatsApp, que dá visibilidade a quem produz e vende na região e aproxima esses vendedores dos moradores e visitantes.</p>
             </div>
           )}
         </div>
@@ -190,16 +189,16 @@ export const Sobre: React.FC = () => {
                 <div className="flex items-start gap-3">
                   <MapPin className="w-5 h-5 text-emerald-400 flex-shrink-0 mt-0.5" />
                   <span className="font-medium">
-                    Rua VT 2 (Av. das Sereias), 135 - Setor IV, Enseada dos Corais, Cabo de Santo Agostinho/PE
+                    Rua VT 2 (Av. das Sereias), 135 - Setor IV, Enseada dos Corais, Cabo de Santo Agostinho/PE - CEP 54590-000
                   </span>
                 </div>
                 <div className="flex items-center gap-3">
-                  <Phone className="w-5 h-5 text-emerald-400 flex-shrink-0" />
-                  <span>WhatsApp Comunitário: (81) 99999-0001</span>
+                  <Globe className="w-5 h-5 text-emerald-400 flex-shrink-0" />
+                  <span>isac-instituto.org.br</span>
                 </div>
                 <div className="flex items-center gap-3">
-                  <Mail className="w-5 h-5 text-emerald-400 flex-shrink-0" />
-                  <span>contato@isac-instituto.org.br</span>
+                  <FileText className="w-5 h-5 text-emerald-400 flex-shrink-0" />
+                  <span>CNPJ 52.857.013/0001-85</span>
                 </div>
               </div>
             </div>
@@ -216,12 +215,13 @@ export const Sobre: React.FC = () => {
               </a>
 
               <a
-                href="https://wa.me/5581999990001?text=Ol%C3%A1%2C%20gostaria%20de%20saber%20mais%20sobre%20as%20a%C3%A7%C3%B5es%20do%20ISAC!"
+                href="https://www.isac-instituto.org.br/blog/"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center justify-center gap-2 bg-white/10 hover:bg-white/20 text-white font-semibold px-6 py-3.5 rounded-xl border border-white/20 transition text-center"
               >
-                Falar com o Instituto no WhatsApp
+                Ver notícias e ações do ISAC
+                <ExternalLink className="w-4 h-4" />
               </a>
             </div>
           </div>

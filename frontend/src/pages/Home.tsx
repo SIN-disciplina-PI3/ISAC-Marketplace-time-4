@@ -47,7 +47,7 @@ export const Home: React.FC = () => {
         <div className="max-w-5xl mx-auto text-center space-y-6">
           <div className="inline-flex items-center gap-2 bg-emerald-700/60 backdrop-blur-sm border border-emerald-500/30 text-emerald-200 text-xs font-semibold px-4 py-1.5 rounded-full shadow-sm">
             <Sprout className="w-4 h-4 text-emerald-300" />
-            Instituto Ambiental e Social do Cabo — Enseada dos Corais
+            Instituto Social e Ambiental do Cabo — Enseada dos Corais
           </div>
 
           <h1 className="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-tight">
@@ -185,7 +185,7 @@ export const Home: React.FC = () => {
           <div className="flex justify-between items-end mb-8">
             <div>
               <h2 className="text-2xl font-bold text-slate-900">Agenda Comunitária ISAC</h2>
-              <p className="text-sm text-slate-500 mt-1">Feiras, oficinas e mutirões de preservação ambiental</p>
+              <p className="text-sm text-slate-500 mt-1">Ações do ISAC na comunidade</p>
             </div>
             <Link to="/eventos" className="text-sm font-semibold text-emerald-700 hover:text-emerald-800 transition flex items-center gap-1">
               Ver todos <ArrowRight className="w-4 h-4" />

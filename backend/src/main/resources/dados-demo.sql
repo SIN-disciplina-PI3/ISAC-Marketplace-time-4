@@ -67,23 +67,23 @@ INSERT INTO anuncios (id, loja_id, categoria_id, titulo, descricao, preco, bairr
 INSERT INTO anuncios (id, loja_id, categoria_id, titulo, descricao, preco, bairro, tipo, foto_url, status, disponivel, destaque, data_publicacao, data_expiracao, aviso_expiracao_enviado) VALUES
 (15, 1, 1, 'Açaí na Tigela com Banana e Granola', 'Tigela de 400ml bem servida.', 16.00, 'Enseada dos Corais', 'PRODUTO', null, 'ATIVO', true, true, CURRENT_TIMESTAMP, DATEADD('DAY', 15, CURRENT_TIMESTAMP), false);
 
--- Eventos
+-- Eventos (ações reais divulgadas no site oficial do ISAC: isac-instituto.org.br)
 INSERT INTO eventos (id, titulo, descricao, local, data_inicio, data_fim, publicado) VALUES
-(1, 'Feira Agroecológica e Cultural de Enseada dos Corais', 'Encontro mensal reunindo produtores familiares, artesãos locais e atrações culturais do Cabo de Santo Agostinho.', 'Praça Central de Enseada dos Corais', DATEADD('DAY', 5, CURRENT_TIMESTAMP), DATEADD('DAY', 5, CURRENT_TIMESTAMP), true);
+(1, '1ª Ação Ambiental – Setor IV de Enseada dos Corais', 'Plantio de 100 sementes de árvores nativas da Mata Atlântica com a participação da comunidade.', 'Setor IV, Enseada dos Corais', TIMESTAMP '2025-11-30 09:00:00', TIMESTAMP '2025-11-30 12:00:00', true);
 
 INSERT INTO eventos (id, titulo, descricao, local, data_inicio, data_fim, publicado) VALUES
-(2, 'Mutirão Comunitário de Limpeza e Preservação das Praias', 'Ação coletiva do ISAC com voluntários e comunidade para conscientização ambiental e preservação do litoral.', 'Orla da Enseada dos Corais e Gaibu', DATEADD('DAY', 12, CURRENT_TIMESTAMP), DATEADD('DAY', 12, CURRENT_TIMESTAMP), true);
+(2, 'Participação do Setor IV no Comitê Comunitário da RNEST', 'Participação da comunidade do Setor IV de Enseada dos Corais no Comitê Comunitário da RNEST, divulgada pelo ISAC.', 'Cabo de Santo Agostinho', TIMESTAMP '2026-06-30 09:00:00', TIMESTAMP '2026-06-30 12:00:00', true);
 
 INSERT INTO eventos (id, titulo, descricao, local, data_inicio, data_fim, publicado) VALUES
-(3, 'Oficina de Agroecologia e Compostagem Doméstica', 'Aprenda práticas simples de manejo sustentável do solo, adubação orgânica e reciclagem de resíduos alimentares.', 'Sede Comunitária do ISAC - Enseada dos Corais', DATEADD('DAY', -7, CURRENT_TIMESTAMP), DATEADD('DAY', -7, CURRENT_TIMESTAMP), true);
+(3, 'Vet nos Bairros em Enseada dos Corais', 'Ação em parceria com outras entidades que somou mais de 100 atendimentos na comunidade.', 'Enseada dos Corais', TIMESTAMP '2026-07-14 08:00:00', TIMESTAMP '2026-07-14 14:00:00', true);
 
 -- Conteúdos
 INSERT INTO conteudos (id, chave, titulo, corpo_markdown, atualizado_em) VALUES
-(1, 'sobre', 'Sobre o ISAC', 'O **ISAC (Instituto Ambiental e Social do Cabo)** é uma organização socioambiental com sede no **Cabo de Santo Agostinho (PE)**, dedicada ao desenvolvimento sustentável da comunidade de **Enseada dos Corais**, Gaibu e litoral sul pernambucano.
+(1, 'sobre', 'Sobre o ISAC', 'O **ISAC (Instituto Social e Ambiental do Cabo)** é uma organização sem fins lucrativos que atua na **defesa do meio ambiente** e na **promoção de direitos sociais**, com foco em sustentabilidade, educação ambiental e cidadania ativa no **Cabo de Santo Agostinho (PE)**. A sede fica no Setor IV de **Enseada dos Corais**.
 
-Nossa missão é impulsionar a economia popular solidária, valorizar as riquezas culturais e naturais locais, e promover a cidadania ativa e a justiça socioambiental.
+O instituto atua em quatro frentes: **Educação Ambiental**, para inspirar novas gerações a cuidar da natureza; **Projetos de Reflorestamento**, para reconstruir a Mata Atlântica com a comunidade; **Inclusão Social**, com oportunidades, dignidade e participação nas causas ambientais; e **Defesa de Políticas Públicas** que protejam a terra, a água e as pessoas do Cabo.
 
-Atuamos em quatro frentes estruturantes: Educação Ambiental participativa, Reflorestamento e conservação dos remanescentes da Mata Atlântica costeira, Inclusão Social de famílias e artesãos, e Fortalecimento de Políticas Públicas comunitárias.', CURRENT_TIMESTAMP);
+O **ISAC Marketplace** soma a esse trabalho como uma vitrine comunitária, no site e no WhatsApp, para quem produz e vende na região.', CURRENT_TIMESTAMP);
 
 INSERT INTO conteudos (id, chave, titulo, corpo_markdown, atualizado_em) VALUES
 (2, 'agricultura', 'Agricultura Familiar e Meio Ambiente', 'O ISAC fomenta a agroecologia costeira e a soberania alimentar das comunidades do Cabo de Santo Agostinho.

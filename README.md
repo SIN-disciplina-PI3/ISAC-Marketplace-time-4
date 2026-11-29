@@ -1,6 +1,6 @@
 # ISAC Marketplace
 
-> Marketplace Comunitário e Conversacional do **ISAC** (Instituto Ambiental e Social do Cabo, em Cabo de Santo Agostinho - PE).
+> Marketplace Comunitário e Conversacional do **ISAC** (Instituto Social e Ambiental do Cabo, em Cabo de Santo Agostinho - PE).
 > Desenvolvido com foco na comunidade de **Enseada dos Corais**, Gaibu e região.
 > Projeto Integrador III — Sistemas para Internet (Unicap) — **Equipe 04**.
 
