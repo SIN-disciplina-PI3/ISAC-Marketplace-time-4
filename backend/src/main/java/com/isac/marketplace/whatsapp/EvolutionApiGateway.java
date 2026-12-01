@@ -3,6 +3,7 @@ package com.isac.marketplace.whatsapp;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
 import org.springframework.stereotype.Component;
@@ -31,6 +32,7 @@ public class EvolutionApiGateway implements WhatsAppGateway {
     private final HttpClient httpClient;
     private final ObjectMapper objectMapper;
 
+       @Autowired
     public EvolutionApiGateway(
             @Value("${whatsapp.evolution.base-url}") String baseUrl,
             @Value("${whatsapp.evolution.api-key}") String apiKey,
