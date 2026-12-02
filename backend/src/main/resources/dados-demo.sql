@@ -35,13 +35,13 @@ INSERT INTO anuncios (id, loja_id, categoria_id, titulo, descricao, preco, bairr
 (4, 1, 1, 'Tapioca Especial de Frango com Queijo e Catupiry', 'Recheio farto de peito de frango desfiado temperado.', 15.00, 'Enseada dos Corais', 'PRODUTO', 'https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?w=500', 'ATIVO', true, true, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP + INTERVAL '15' DAY, false);
 
 INSERT INTO anuncios (id, loja_id, categoria_id, titulo, descricao, preco, bairro, tipo, foto_url, status, disponivel, destaque, data_publicacao, data_expiracao, aviso_expiracao_enviado) VALUES
-(5, 2, 2, 'Luminária Rústica em Conchas e Fibras Naturais', 'Peça única decorativa feita à mão com materiais coletados na praia.', 45.00, 'Enseada dos Corais', 'PRODUTO', 'https://images.unsplash.com/photo-1513519245088-0e12902e5a38?w=500', 'ATIVO', true, false, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP + INTERVAL '15' DAY, false);
+(5, 2, 2, 'Luminária Rústica em Conchas e Fibras Naturais', 'Peça única decorativa feita à mão com materiais coletados na praia.', 45.00, 'Enseada dos Corais', 'PRODUTO', 'https://isac-marketplace-time-4.vercel.app/img/luminaria.jpg', 'ATIVO', true, false, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP + INTERVAL '15' DAY, false);
 
 INSERT INTO anuncios (id, loja_id, categoria_id, titulo, descricao, preco, bairro, tipo, foto_url, status, disponivel, destaque, data_publicacao, data_expiracao, aviso_expiracao_enviado) VALUES
 (6, 2, 2, 'Bolsa de Palha Trançada à Mão', 'Bolsa artesanal estilosa, acabamento resistente e sustentável.', 60.00, 'Enseada dos Corais', 'PRODUTO', 'https://images.unsplash.com/photo-1590874103328-eac38a683ce7?w=500', 'ATIVO', true, false, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP + INTERVAL '15' DAY, false);
 
 INSERT INTO anuncios (id, loja_id, categoria_id, titulo, descricao, preco, bairro, tipo, foto_url, status, disponivel, destaque, data_publicacao, data_expiracao, aviso_expiracao_enviado) VALUES
-(7, 3, 3, 'Cesta de Verduras Orgânicas da Semana', 'Alface, rúcula, coentro, couve e cheiro verde colhidos no dia.', 35.00, 'Gaibu', 'PRODUTO', 'https://images.unsplash.com/photo-1610348725531-843dff563e2c?w=500', 'PAUSADO', true, false, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP + INTERVAL '15' DAY, false);
+(7, 3, 3, 'Cesta de Verduras Orgânicas da Semana', 'Alface, rúcula, coentro, couve e cheiro verde colhidos no dia.', 35.00, 'Gaibu', 'PRODUTO', 'https://isac-marketplace-time-4.vercel.app/img/cesta-verduras.jpg', 'PAUSADO', true, false, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP + INTERVAL '15' DAY, false);
 
 INSERT INTO anuncios (id, loja_id, categoria_id, titulo, descricao, preco, bairro, tipo, foto_url, status, disponivel, destaque, data_publicacao, data_expiracao, aviso_expiracao_enviado) VALUES
 (8, 3, 3, 'Mel Puro de Abelhas Nativas (500ml)', 'Produção agroecológica sem agrotóxicos ou aditivos.', 28.00, 'Gaibu', 'PRODUTO', 'https://images.unsplash.com/photo-1587049352846-4a222e784d38?w=500', 'PAUSADO', true, false, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP + INTERVAL '15' DAY, false);
