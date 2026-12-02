@@ -95,7 +95,7 @@ Além do site, o projeto tem um **chatbot conversacional** e uma integração co
 ```
  Navegador ──► Front-end React (Vercel) ──► API Spring Boot (Render) ──► Banco
                                                   ▲                    (H2 em dev /
- WhatsApp ──► Evolution API ───(webhook)──────────┘                     PostgreSQL-Supabase em prod)
+ WhatsApp ──► Evolution API ───(webhook)──────────┘                     PostgreSQL no Render em prod)
 ```
 
 O back-end é organizado em camadas: **Controller → Service → Repository → Banco**, com **Model** (entidades), **DTO** (dados de entrada e saída) e pacotes específicos de `security`, `storage`, `whatsapp`, `scheduler` e `exception`.
@@ -104,7 +104,7 @@ O back-end é organizado em camadas: **Controller → Service → Repository →
 |---|---|
 | **Front-end** | React 18, Vite 5, TypeScript, Tailwind CSS, React Router v6 |
 | **Back-end** | Java 17, Spring Boot 3.2.5, Spring Data JPA, Spring Security, JWT, Flyway |
-| **Banco de dados** | Dev/testes: H2 em memória (`MODE=PostgreSQL`) · Produção: PostgreSQL (Supabase) |
+| **Banco de dados** | Dev/testes: H2 em memória (`MODE=PostgreSQL`) · Produção: PostgreSQL permanente (Render PostgreSQL / Supabase) |
 | **Mensageria** | Evolution API v2 (`EvolutionApiGateway`) e `LogWhatsAppGateway` (só registra no log, para dev/testes) |
 | **Fotos** | `ArmazenamentoFotos` com duas implementações: local e Supabase Storage |
 | **Testes** | Back-end: JUnit 5, Mockito, MockMvc, Spring Boot Test, JaCoCo · Front-end: Vitest + Testing Library |
@@ -334,17 +334,17 @@ npm run test
 - `frontend/vercel.json` faz todas as rotas abrirem o `index.html`; sem ele, atualizar a página ou abrir um link direto (ex.: `/vitrine`) dá erro 404.
 - Criar no Vercel a variável `VITE_API_BASE_URL` com o endereço da API (sem `/` no final) e fazer **Redeploy**.
 
-### Back-end — Render (plano gratuito)
-O repositório já traz `backend/Dockerfile` e `render.yaml` (com health check em `/api/categorias`).
+### Back-end e Banco Permanente — Render (plano gratuito)
+O repositório já traz `backend/Dockerfile` e `render.yaml` configurados com `SPRING_PROFILES_ACTIVE=prod`, health check em `/api/categorias` e suporte direto à variável `DATABASE_URL` do PostgreSQL do Render.
 
-1. Criar conta em https://render.com entrando com o GitHub.
-2. **New +** → **Blueprint** → escolher este repositório → **Apply**. O primeiro deploy leva de 5 a 10 minutos.
-3. Copiar o endereço gerado e testar `<endereço>/api/categorias`. Se aparecer uma lista em JSON, a API está no ar.
-4. No Vercel, em **Settings → Environment Variables**, criar `VITE_API_BASE_URL` e fazer **Redeploy**.
+1. No Render (https://render.com), criar o banco: **New +** → **PostgreSQL** (`Name: isac-marketplace-db`, versão `16+`, plano **Free**) → **Create Database**.
+2. Na página do banco criado (**Connections**), copiar a **Internal Database URL** (se o banco e a API estiverem na mesma conta/região) ou a **External Database URL** (se estiverem em contas diferentes — o `ProdDataSourceConfig` já aplica `?sslmode=require` automaticamente).
+3. No serviço **`isac-marketplace-api` → Environment**, definir `SPRING_PROFILES_ACTIVE=prod` e `DATABASE_URL=<URL copiada>` (nunca salvar a URL com senha no Git) e salvar para reiniciar o deploy.
+4. No Vercel, em **Settings → Environment Variables**, manter `VITE_API_BASE_URL` apontando para o endereço público da API (sem `/` no final).
 
 **Bom saber**
-- O deploy atual usa o perfil `dev` (H2 + dados de demonstração): **os dados voltam ao inicial sempre que o servidor reinicia**.
-- Para guardar dados de verdade, trocar `SPRING_PROFILES_ACTIVE` para `prod` e preencher `SPRING_DATASOURCE_URL`, `SPRING_DATASOURCE_USERNAME` e `SPRING_DATASOURCE_PASSWORD` com os dados do Supabase.
+- Com o perfil `prod` e o PostgreSQL do Render, **os dados permanecem salvos de forma permanente e não resetam quando o servidor reinicia ou hiberna**.
+- Na **primeira inicialização** com o banco vazio, o `DataLoader` aplica os dados iniciais (`dados-demo.sql` + usuários iniciais). Nas reinicializações seguintes, a carga inicial é ignorada automaticamente para preservar todos os cadastros reais.
 - Em produção, **defina sempre** `JWT_SECRET` e `WHATSAPP_WEBHOOK_SECRET` próprios (o `render.yaml` já gera valores automaticamente).
 
 ---
@@ -354,8 +354,9 @@ O repositório já traz `backend/Dockerfile` e `render.yaml` (com health check e
 | Variável | Para que serve |
 |---|---|
 | `PORT` | Porta do servidor |
-| `SPRING_PROFILES_ACTIVE` | Perfil: `dev` (H2 + demo) ou `prod` (PostgreSQL) |
-| `SPRING_DATASOURCE_URL` / `_USERNAME` / `_PASSWORD` | Conexão com o PostgreSQL (Supabase) em `prod` |
+| `SPRING_PROFILES_ACTIVE` | Perfil: `dev` (H2 + demo) ou `prod` (PostgreSQL permanente) |
+| `DATABASE_URL` | URL nativa `postgresql://...` do Render PostgreSQL em `prod` (convertida automaticamente para JDBC + SSL) |
+| `SPRING_DATASOURCE_URL` / `_USERNAME` / `_PASSWORD` | Alternativa JDBC padrão (`jdbc:postgresql://...`) para PostgreSQL / Supabase em `prod` |
 | `JWT_SECRET` | Chave de assinatura dos tokens JWT |
 | `WHATSAPP_EVOLUTION_ENABLED` | `true` liga o envio real de mensagens (sem isso, só log) |
 | `EVOLUTION_BASE_URL` | Endereço da Evolution API |
@@ -409,7 +410,7 @@ O repositório já traz `backend/Dockerfile` e `render.yaml` (com health check e
 | Integração do WhatsApp com a Evolution API (conexão do número e webhook) — em andamento | Ákila Ariel |
 | Documentação acadêmica do projeto: análise da arquitetura em camadas, relação com princípios SOLID e GRASP, identificação do padrão Strategy (com Factory e Facade como propostas de melhoria) e registro de propostas de melhoria | Julia Rodrigues |
 | _a definir pela equipe_ | Lucca Matheus |
-| _a definir pela equipe_ | Nathan Lima |
+| Banco de dados permanente em produção (PostgreSQL no Render, perfil `prod`, `ProdDataSourceConfig`, carga inicial segura e compatibilidade SQL) + testes unitários | Nathan Lima |
 
 ---
 
