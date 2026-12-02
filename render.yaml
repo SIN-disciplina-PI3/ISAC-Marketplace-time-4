@@ -9,11 +9,12 @@ services:
     dockerContext: ./backend
     healthCheckPath: /api/categorias
     envVars:
-      # Perfil "dev": banco H2 em memória + dados de demonstração.
-      # Atenção: os dados voltam ao inicial sempre que o servidor reinicia.
-      # Para dados permanentes, trocar para "prod" e preencher as variáveis do Supabase.
+      # Perfil "prod": usa PostgreSQL permanente via DATABASE_URL (Internal ou External Database URL do Render).
       - key: SPRING_PROFILES_ACTIVE
-        value: dev
+        value: prod
+      # Preencher no painel do Render (Environment) com a URL do banco PostgreSQL (nunca versionar a senha no Git).
+      - key: DATABASE_URL
+        sync: false
       - key: JWT_SECRET
         generateValue: true
       - key: WHATSAPP_WEBHOOK_SECRET
