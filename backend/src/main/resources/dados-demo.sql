@@ -23,10 +23,10 @@ INSERT INTO lojas (id, nome_fantasia, documento, tipo_documento, categoria, tele
 
 -- Anúncios
 INSERT INTO anuncios (id, loja_id, categoria_id, titulo, descricao, preco, bairro, tipo, foto_url, status, disponivel, destaque, data_publicacao, data_expiracao, aviso_expiracao_enviado) VALUES
-(1, 1, 1, 'Tapioca Tradicional com Queijo Coalho e Coco', 'Feita na hora com goma fresca e queijo coalho assado.', 12.00, 'Enseada dos Corais', 'PRODUTO', 'https://images.unsplash.com/photo-1598514983318-2f64f8f4796c?w=500', 'ATIVO', true, true, CURRENT_TIMESTAMP, DATEADD('DAY', 15, CURRENT_TIMESTAMP), false);
+(1, 1, 1, 'Tapioca Tradicional com Queijo Coalho e Coco', 'Feita na hora com goma fresca e queijo coalho assado.', 12.00, 'Enseada dos Corais', 'PRODUTO', 'https://isac-marketplace-time-4.vercel.app/img/tapioca.jpg', 'ATIVO', true, true, CURRENT_TIMESTAMP, DATEADD('DAY', 15, CURRENT_TIMESTAMP), false);
 
 INSERT INTO anuncios (id, loja_id, categoria_id, titulo, descricao, preco, bairro, tipo, foto_url, status, disponivel, destaque, data_publicacao, data_expiracao, aviso_expiracao_enviado) VALUES
-(2, 1, 1, 'Bolo de Rolo Pernambucano Artesanal (500g)', 'Massa fina tradicional recheada com goiabada cascão cremosa.', 25.00, 'Enseada dos Corais', 'PRODUTO', 'https://images.unsplash.com/photo-1578985545062-69928b1d9587?w=500', 'ATIVO', true, true, CURRENT_TIMESTAMP, DATEADD('DAY', 15, CURRENT_TIMESTAMP), false);
+(2, 1, 1, 'Bolo de Rolo Pernambucano Artesanal (500g)', 'Massa fina tradicional recheada com goiabada cascão cremosa.', 25.00, 'Enseada dos Corais', 'PRODUTO', 'https://isac-marketplace-time-4.vercel.app/img/bolo-de-rolo.jpg', 'ATIVO', true, true, CURRENT_TIMESTAMP, DATEADD('DAY', 15, CURRENT_TIMESTAMP), false);
 
 INSERT INTO anuncios (id, loja_id, categoria_id, titulo, descricao, preco, bairro, tipo, foto_url, status, disponivel, destaque, data_publicacao, data_expiracao, aviso_expiracao_enviado) VALUES
 (3, 1, 1, 'Cuscuz Nordestino com Carne de Sol na Manteiga de Garrafa', 'Porção individual bem servida com tempero caseiro.', 18.00, 'Enseada dos Corais', 'PRODUTO', 'https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=500', 'ATIVO', true, true, CURRENT_TIMESTAMP, DATEADD('DAY', 15, CURRENT_TIMESTAMP), false);
